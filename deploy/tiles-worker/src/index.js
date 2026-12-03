@@ -15,8 +15,13 @@ const LONG_SECONDS = 60 * 60 * 24 * 30;
 const FONT_SECONDS = 60 * 60 * 24 * 7;
 /** The style and the TileJSON point at the latest weekly tile set. */
 const JSON_SECONDS = 60 * 60 * 24;
+/**
+ * The TileJSON of the tile set the styles point at: `/planet`, or `/backup_planet` while OpenFreeMap
+ * serves from its backup (seen 2026-12-03). The style decides; both are forwarded.
+ */
+const TILEJSON = /^\/(?:backup_)?planet$/;
 /** Only what a style needs; anything else is not forwarded. */
-const ALLOWED = /^\/(styles\/[\w-]+|planet|planet\/.+|natural_earth\/.+|fonts\/.+|sprites\/.+)$/;
+const ALLOWED = /^\/(styles\/[\w-]+|(?:backup_)?planet(?:\/.+)?|natural_earth\/.+|fonts\/.+|sprites\/.+)$/;
 
 export default {
   /**
@@ -33,7 +38,7 @@ export default {
     if (url.pathname === "/") return new Response("Vagabonds map tiles", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     if (!ALLOWED.test(url.pathname)) return new Response("Not found", { status: 404 });
 
-    const json = url.pathname.startsWith("/styles/") || url.pathname === "/planet";
+    const json = url.pathname.startsWith("/styles/") || TILEJSON.test(url.pathname);
     return json ? serveJson(url, ctx) : serveFile(url, request.method);
   },
 };
