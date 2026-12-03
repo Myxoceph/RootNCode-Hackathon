@@ -17,7 +17,7 @@ import { ADMIN_PHOTO_MAX_BYTES, ADMIN_PHOTO_TYPES, InscriptionLanguageSchema } f
 // ── States ──────────────────────────────────────────────────────────────────────────────────
 
 /**
- * A chat (Sohbetten Kabul) goes `queued` → `drafting` → `done`, and back to `queued` with each new
+ * A chat (Anlatarak Ekle) goes `queued` → `drafting` → `done`, and back to `queued` with each new
  * message. A book's way through the pipeline: `queued` (uploaded) → `mapping` (the worker reads the layout
  * and the contents) → `needs_map` (a person checks the book map) → `map_confirmed` → `drafting`
  * (one draft per asset) → `done`. `failed` keeps the error; the worker resumes from where it was.
@@ -79,9 +79,9 @@ export type BookMapEntry = z.infer<typeof BookMapEntrySchema>;
 
 export const BookMapSchema = z.array(BookMapEntrySchema).max(500);
 
-// ── Chat (Sohbetten Kabul) ─────────────────────────────────────────────────────────────────
+// ── Chat (Anlatarak Ekle) ─────────────────────────────────────────────────────────────────
 
-/** `pdf`: a book (PDF Kabul) · `chat`: an admin's messages and photos about one new asset (Sohbetten Kabul). */
+/** `pdf`: a book (PDF Kabul) · `chat`: an admin's messages and photos about one new asset (Anlatarak Ekle). */
 export const IntakeJobKindSchema = z.enum(["pdf", "chat"]);
 export type IntakeJobKind = z.infer<typeof IntakeJobKindSchema>;
 

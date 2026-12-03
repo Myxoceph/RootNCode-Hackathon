@@ -22,7 +22,7 @@ export default function NewChat() {
   return (
     <View style={styles.fill}>
       <PageBody>
-        <PageHeader overline="Sohbetten Kabul" title="Yeni sohbet" hint="Bir sohbet, bir yeni eser. Önce şehrini seç; ilçeyi, mahalleyi ve gerisini mesajda anlatabilirsin." tools={false} />
+        <PageHeader overline="Anlatarak Ekle" title="Yeni sohbet" hint="Bir sohbet, bir yeni eser. Önce şehrini seç; ilçeyi, mahalleyi ve gerisini mesajda anlatabilirsin." tools={false} />
         <View style={styles.column}>
           <Card>
             <Picker

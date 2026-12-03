@@ -1,4 +1,4 @@
-"""Sohbetten Kabul: yönetim panelindeki sohbetin mesajlarını ve fotoğraflarını taslak esere çevirir.
+"""Anlatarak Ekle: yönetim panelindeki sohbetin mesajlarını ve fotoğraflarını taslak esere çevirir.
 
 Model yalnızca **düzenler**: yetkilinin yazdığını şemanın alanlarına ve bölümlerine böler. Bilginin
 doğruluğunu kanıtlayacak bir kaynak olmadığından, burada her değer mesajın kendisiyle denetlenir:

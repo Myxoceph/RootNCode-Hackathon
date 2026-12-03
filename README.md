@@ -35,7 +35,7 @@ Canlı sürüm: **https://vagabonds.allbytech.com** · API dokümantasyonu: [`/a
 | Anı Defteri | Ziyaret sonrası fotoğraflı not sayfaları ve paylaşım şablonu. |
 | Ödüllerim | Puan cüzdanı ve örnek ödül kataloğu. Puan paraya çevrilmez; sadakat programı gibi çalışır. |
 | Yönetim Paneli | Eser ekleme ve düzenleme, fotoğraf yükleme, moderasyon, kullanıcı ve rol yönetimi, rozet ve ödül kataloğu. |
-| Veri Döngüsü *(yerelde)* | Sohbetten Kabul: yetkili yeni bir eseri panelde anlatır, EVREN taslak kaydı yazar. Kitabe Gönüllüleri: ziyaretçi bilinmeyen bir kitabeyi fotoğraflayıp gönderir. Her taslak uzman onayıyla yayına girer. Canlıda kapalı, bkz. [Yarım kalan işler](#yarım-kalan-işler). |
+| Veri Döngüsü *(yerelde)* | Anlatarak Ekle: yetkili yeni bir eseri panelde anlatır, EVREN taslak kaydı yazar. Kitabe Gönüllüleri: ziyaretçi bilinmeyen bir kitabeyi fotoğraflayıp gönderir. Her taslak uzman onayıyla yayına girer. Canlıda kapalı, bkz. [Yarım kalan işler](#yarım-kalan-işler). |
 
 ## Mimari
 
@@ -247,7 +247,7 @@ Ayrıntılar: [`docs/deploy.md`](docs/deploy.md).
 
 ### Veri Döngüsü'nü canlıya almak
 
-Veri Döngüsü (Sohbetten Kabul ve Kitabe Gönüllüleri) kodda tamam ve yerelde uçtan uca çalışıyor: panelde anlatılan eser taslağa, onaydan sonra veri setine ve haritaya giriyor; gönderilen kitabe onaylanınca esere ekleniyor, kamera hedefi derleniyor, gönüllü rozetini alıyor. Geliştirme boyunca canlı veritabanına ve R2'ye yazmamak için kod bilerek yerele kilitlendi. Sunucuda `INTAKE_ENABLED` kapalı: yeni uçlar 404 dönüyor, uygulama özelliği gizliyor, geri kalan her şey etkilenmiyor. Migration'lar canlıda uygulandı; yalnızca boş `intake_*` tablolarını ve kapalı "Kitabe Gönüllüsü" rozetini ekliyorlar.
+Veri Döngüsü (Anlatarak Ekle ve Kitabe Gönüllüleri) kodda tamam ve yerelde uçtan uca çalışıyor: panelde anlatılan eser taslağa, onaydan sonra veri setine ve haritaya giriyor; gönderilen kitabe onaylanınca esere ekleniyor, kamera hedefi derleniyor, gönüllü rozetini alıyor. Geliştirme boyunca canlı veritabanına ve R2'ye yazmamak için kod bilerek yerele kilitlendi. Sunucuda `INTAKE_ENABLED` kapalı: yeni uçlar 404 dönüyor, uygulama özelliği gizliyor, geri kalan her şey etkilenmiyor. Migration'lar canlıda uygulandı; yalnızca boş `intake_*` tablolarını ve kapalı "Kitabe Gönüllüsü" rozetini ekliyorlar.
 
 Canlıya almak için yapılması gerekenler:
 

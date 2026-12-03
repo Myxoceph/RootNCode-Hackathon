@@ -108,7 +108,7 @@ export default function Review() {
             queue === "notes"
               ? "Ziyaretçilerin bıraktığı ipuçları, anılar ve düzeltmeler onaylanınca eserin nabzında görünür. Ret gerekçesi yazara iletilir."
               : queue === "assets"
-                ? "Sohbetten Kabul'ün taslakları: her alanı alındığı cümleyle karşılaştır, gerekirse düzelt. Onaylanan eseri worker veri setine yazıp yayınlar."
+                ? "Anlatarak Ekle'nin taslakları: her alanı alındığı cümleyle karşılaştır, gerekirse düzelt. Onaylanan eseri worker veri setine yazıp yayınlar."
                 : "Ziyaretçilerin gönderdiği, listede olmayan kitabeler. Onaylanan kitabe Taşın Dili'nde tanınır."
           }
         />
@@ -164,7 +164,7 @@ export default function Review() {
                 body={
                   status === "pending"
                     ? queue === "assets"
-                      ? "Sohbetten Kabul'de taslak yazıldıkça burada sıraya girer."
+                      ? "Anlatarak Ekle'de taslak yazıldıkça burada sıraya girer."
                       : "Ziyaretçiler eserlerde listede olmayan bir kitabe gönderdikçe burada sıraya girer."
                     : undefined
                 }

@@ -24,7 +24,7 @@ export { usePanel, type PanelRole };
 const SECTIONS: Array<{ href: Href; path: string; icon: IconName; label: string; adminOnly?: boolean; counted?: boolean; intake?: boolean }> = [
   { href: "/admin", path: "/admin", icon: "grid-outline", label: "Genel bakış" },
   { href: "/admin/review", path: "/admin/review", icon: "checkmark-done-outline", label: "İnceleme", counted: true },
-  { href: "/admin/intake", path: "/admin/intake", icon: "chatbubbles-outline", label: "Sohbetten Kabul", intake: true },
+  { href: "/admin/intake", path: "/admin/intake", icon: "chatbubbles-outline", label: "Anlatarak Ekle", intake: true },
   { href: "/admin/ranking", path: "/admin/ranking", icon: "trophy-outline", label: "Popüler eserler" },
   { href: "/admin/users", path: "/admin/users", icon: "people-outline", label: "Kullanıcılar" },
   { href: "/admin/assets", path: "/admin/assets", icon: "business-outline", label: "Eserler", adminOnly: true },
@@ -32,7 +32,7 @@ const SECTIONS: Array<{ href: Href; path: string; icon: IconName; label: string;
   { href: "/admin/rewards", path: "/admin/rewards", icon: "gift-outline", label: "Ödüller", adminOnly: true },
 ];
 
-/** The sections this person sees: admins' own only to admins, Sohbetten Kabul only where the API has it. */
+/** The sections this person sees: admins' own only to admins, Anlatarak Ekle only where the API has it. */
 function useSections(role: PanelRole) {
   const { intake } = usePanel();
   return SECTIONS.filter((section) => (role === "admin" || !section.adminOnly) && (intake || !section.intake));
@@ -97,7 +97,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     };
   }, [role, intake, round]);
 
-  // Sohbetten Kabul is only on an API with Veri Döngüsü's routes (INTAKE_ENABLED). Asked once; a
+  // Anlatarak Ekle is only on an API with Veri Döngüsü's routes (INTAKE_ENABLED). Asked once; a
   // failed answer (the API starting, a timeout) is asked again a little later, not taken as "off".
   useEffect(() => {
     if (!role) return;
