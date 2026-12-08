@@ -42,7 +42,7 @@ LOCK_SPACE = 8140
 ERROR_LIMIT = 2000
 CHAT_ENTRY = "chat"
 JOB_COLUMNS = ["id", "kind", "status", "title", "city", "source_id", "file_path", "layout", "book_map", "progress_done", "progress_total"]
-# Sohbetten Kabul (yigit-veri-dongusu.md §1.2): `input` sütunu Yiğit'in migration'ıyla gelir.
+# Anlatarak Ekle (yigit-veri-dongusu.md §1.2): `input` sütunu Yiğit'in migration'ıyla gelir.
 CHAT_COLUMNS = ["input"]
 
 

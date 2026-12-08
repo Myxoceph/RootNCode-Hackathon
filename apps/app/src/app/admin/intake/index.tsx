@@ -10,7 +10,7 @@ import { fetchChats, fetchMetaEnums } from "@/data/admin";
 const COLUMNS: Column[] = [{ label: "Sohbet", flex: 3 }, { label: "Şehir", flex: 1 }, { label: "Durum", width: 170 }, { label: "Son", width: 110, align: "right" }];
 
 /**
- * Sohbetten Kabul (Veri Döngüsü): a new asset told in a chat, as the admin knows it (notes, a page
+ * Anlatarak Ekle (Veri Döngüsü): a new asset told in a chat, as the admin knows it (notes, a page
  * of a book, photos from the site). The worker writes the draft; it waits for approval like the others.
  */
 export default function Chats() {
@@ -24,7 +24,7 @@ export default function Chats() {
       <PageBody>
         <PageHeader
           overline="Veri Döngüsü"
-          title="Sohbetten Kabul"
+          title="Anlatarak Ekle"
           hint="Yeni bir eseri bildiklerinle anlat: notlar, kitaptan bir sayfa, sahadan fotoğraflar. Taslağı yapay zekâ düzenler, her alanı senin mesajından alıntıyla gösterir; mesajlarda olmayan bilgi eklenmez."
           actions={list.data !== null && <Button label="Yeni sohbet" icon="add" kind="primary" onPress={() => router.push("/admin/intake/new")} />}
         />
@@ -34,7 +34,7 @@ export default function Chats() {
           ) : list.error && !list.data ? (
             <Failed message={list.error} onRetry={list.reload} />
           ) : list.data === null ? (
-            <Empty icon="cloud-offline-outline" title="Bu sunucuda kapalı" body="Sohbetten Kabul yalnızca INTAKE_ENABLED açık bir API'de çalışır (Veri Döngüsü, yerel geliştirme)." />
+            <Empty icon="cloud-offline-outline" title="Bu sunucuda kapalı" body="Anlatarak Ekle yalnızca INTAKE_ENABLED açık bir API'de çalışır (Veri Döngüsü, yerel geliştirme)." />
           ) : list.data.length === 0 ? (
             <Empty
               icon="chatbubbles-outline"

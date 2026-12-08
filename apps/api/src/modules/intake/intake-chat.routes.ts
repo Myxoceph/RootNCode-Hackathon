@@ -61,7 +61,7 @@ export function chatTitle(text: string): string {
 }
 
 /**
- * Sohbetten Kabul (docs/veri-dongusu.md): an admin tells about one new asset in a
+ * Anlatarak Ekle (docs/veri-dongusu.md): an admin tells about one new asset in a
  * chat; the worker (data/pipeline) turns it into a draft in the review queue. The API only keeps and
  * serves the messages: no model is called here.
  *
@@ -85,7 +85,7 @@ export const intakeChatRoutes: FastifyPluginAsync<IntakeChatRoutesOptions> = asy
     },
     schema: {
       tags: ["moderation"],
-      summary: "Sohbetten Kabul: bir mesajın fotoğrafını yükle (gövde fotoğrafın kendisi); mesaj onu kimliğiyle anar",
+      summary: "Anlatarak Ekle: bir mesajın fotoğrafını yükle (gövde fotoğrafın kendisi); mesaj onu kimliğiyle anar",
       security: bearer,
       querystring: toOpenApiSchema(IntakeUploadQuerySchema, "input"),
       response: { 201: toOpenApiSchema(IntakeUploadResponseSchema), 400: errorSchema, 413: errorSchema, 415: errorSchema, 503: errorSchema, ...denied },
@@ -206,7 +206,7 @@ export const intakeChatRoutes: FastifyPluginAsync<IntakeChatRoutesOptions> = asy
   app.post("/admin/intake/chats", {
     schema: {
       tags: ["moderation"],
-      summary: "Sohbetten Kabul: yeni bir eser için sohbet başlat (ilk mesaj, fotoğrafları, şehir); worker taslağı yazar",
+      summary: "Anlatarak Ekle: yeni bir eser için sohbet başlat (ilk mesaj, fotoğrafları, şehir); worker taslağı yazar",
       security: bearer,
       body: toOpenApiSchema(IntakeChatCreateRequestSchema, "input"),
       response: { 201: toOpenApiSchema(IntakeJobResponseSchema), 400: errorSchema, ...denied },

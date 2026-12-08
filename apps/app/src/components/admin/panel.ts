@@ -7,7 +7,7 @@ export interface PanelContext {
   /** Pending notes and drafts for this person, for the side bar's count; pages bump it after a review. */
   pending: number | null;
   refreshPending: () => void;
-  /** Whether this API has Veri Döngüsü's routes (INTAKE_ENABLED): only then is Sohbetten Kabul shown. */
+  /** Whether this API has Veri Döngüsü's routes (INTAKE_ENABLED): only then is Anlatarak Ekle shown. */
   intake: boolean;
 }
 

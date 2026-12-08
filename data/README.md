@@ -1019,7 +1019,7 @@ Adımlar:
 
 ## 11a. Veri Döngüsü: sohbetten gelen eserin yayını
 
-Yönetim panelindeki sohbetten (Sohbetten Kabul) gelen bir eser, uzman onayladıktan sonra worker'ın yayın adımıyla
+Yönetim panelindeki sohbetten (Anlatarak Ekle) gelen bir eser, uzman onayladıktan sonra worker'ın yayın adımıyla
 (`data/pipeline/publish.py`, plan H6) bu veri setine girer. Elle eklenen eserle aynı yolu izler:
 
 1. Kayıt `data/eserler/<il>/<ilçe>/<id>.json` olarak yazılır; ilçesi bilinmeyen eser `<il>/ilcesi-belirsiz/` altına.

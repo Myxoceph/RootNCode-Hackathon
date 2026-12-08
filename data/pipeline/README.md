@@ -45,7 +45,7 @@ python3 data/pipeline/dev.py chat --city bursa --text-file mesaj1.txt --text-fil
 ```
 
 Bir kitap işi: `queued` → `mapping` → `needs_map` (bir kişi haritayı onaylar) → `map_confirmed` → `drafting` → `done`.
-Bir sohbet işi (Sohbetten Kabul): `queued` → `drafting` → `done`; tek taslak (`field_asset`, `entry_key = 'chat'`).
+Bir sohbet işi (Anlatarak Ekle): `queued` → `drafting` → `done`; tek taslak (`field_asset`, `entry_key = 'chat'`).
 Yetkili yeni mesaj yazınca API işi yeniden `queued` yapar ve taslak yerinde yenilenir.
 Worker yarıda kapanırsa iş kaldığı yerden sürer; bir eserin taslağı iki kez yazılmaz, onaylanmış ya da
 reddedilmiş bir taslağın üzerine yazılmaz.
@@ -57,7 +57,7 @@ reddedilmiş bir taslağın üzerine yazılmaz.
 | `worker.py` | Kuyruk döngüsü, iş kilidi (oturum süren advisory lock), durum ve ilerleme |
 | `stages.py` | Bir işin adımları: `map_book` (H2), `draft_entry` (H4), `draft_chat`. Kitap adımları bugün iskelet |
 | `publish.py` | Yayın (H6): onaylı taslak → `data/eserler/…json` → `validate.py` → fotoğraflar → yalnızca o eser veritabanına → `applied_at`. Hata olursa geri alır, `apply_error`. Konum zorunlu değil. Kitabe taslağı (H7) var olan eserin dosyasına eklenir |
-| `chat.py` | Sohbetten Kabul: mesajlar → alanlar ve bölümler, alıntı denetimi, fotoğraf konusu ve EXIF konumu, tekrar uyarısı, `validate.py` |
+| `chat.py` | Anlatarak Ekle: mesajlar → alanlar ve bölümler, alıntı denetimi, fotoğraf konusu ve EXIF konumu, tekrar uyarısı, `validate.py` |
 | `prompts/` | İstemler; ilk satır `version: …` (taslağın `ai.promptVersion`'ı) |
 | `db.py` | Yerel-yalnız bağlantı: adres ve bağlanılan sunucu iki kez denetlenir |
 | `llm.py` | EVREN istemcisi: yeniden deneme, `Retry-After`, oran sınırı, cevaptan JSON ayıklama |

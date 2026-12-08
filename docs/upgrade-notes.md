@@ -33,7 +33,7 @@ Veri Döngüsü'nü yerelde açmak için (uzak veritabanına ve R2'ye yazmaz):
 
 Değişenler:
 
-- Panelde Sohbetten Kabul (anlatarak yeni eser) ve İnceleme'de yeni eser / kitabe kuyrukları.
+- Panelde Anlatarak Ekle (anlatarak yeni eser) ve İnceleme'de yeni eser / kitabe kuyrukları.
 - Taşın Dili'nde Kitabe Gönüllüleri: kamera kitabe bulamayınca uzmana gönderme kartı; durum Profil → Notlarım'da.
 - Worker yayın sırasında `data/eserler`, `media-manifest.json` ve `ar-targets.json` dosyalarını yazar: deneme yaptıysan bunları commit'leme (`git restore`).
 - PDF'ten kitap aktarma ve Saha Defteri bu sürümde yok; PDF uçları bayrağın arkasında durur, panelde ekranı yoktur.

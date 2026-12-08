@@ -1,4 +1,4 @@
-"""Sohbetten Kabul: mesajlar → taslak. EVREN sahte; denetimler (uydurma, kapsam, tekrar, konum) gerçek."""
+"""Anlatarak Ekle: mesajlar → taslak. EVREN sahte; denetimler (uydurma, kapsam, tekrar, konum) gerçek."""
 
 import copy
 import datetime as dt

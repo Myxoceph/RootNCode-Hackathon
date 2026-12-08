@@ -123,7 +123,7 @@ export default function Chat() {
     <View style={styles.fill}>
       <PageBody>
         <PageHeader
-          overline={`Sohbetten Kabul · ${city}`}
+          overline={`Anlatarak Ekle · ${city}`}
           title={job!.title}
           tools={false}
           actions={
