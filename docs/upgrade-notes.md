@@ -7,6 +7,14 @@ Her `git pull` sonrası kısa kontrol: aşağıda kendi son çektiğin tarihten 
 
 ---
 
+## 2026-12-09 · Android'de kamera ve mikrofon izni
+
+Kimler: **kendi APK'sını kullananlar**
+
+1. Yeni APK al. `android/` klasörünü temizden üret; eski manifest'te kalan izin silme satırı böylece kesin gider: `cd apps/app && npx expo prebuild --platform android --no-install --clean && cd ../.. && npm run android:apk -w apps/app`. `--clean`, `apps/app/package.json`'daki `android` ve `ios` betiklerini değiştirir; commit'lemeden önce `git checkout -- apps/app/package.json` ile geri al. Telefondaki uygulamanın üstüne kurulur, önce kaldırmak gerekmez. Expo Go'da ve web'de adım yok.
+
+---
+
 ## 2026-11-08 · Final sürümü: ana dal `main`
 
 Kimler: **herkes**
