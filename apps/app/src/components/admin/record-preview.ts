@@ -33,6 +33,13 @@ export const SAMPLE_TEXTS = new Set(Object.values(SAMPLES));
 const blank = (text: string | null | undefined) => !text || text.trim() === "";
 const pick = (text: { tr: string; en: string | null } | null | undefined) => (text && !blank(text.tr) ? text.tr.trim() : null);
 
+/**
+ * The time a new record's preview reports as its last change. It has to stay the same while the
+ * record is typed: the phone is keyed on it, and a new value on every key would rebuild the whole
+ * page each time, so the preview would flash.
+ */
+const DRAFT_UPDATED_AT = new Date().toISOString();
+
 export function previewOf(record: AdminAssetRecord, { id, meta, base, samples, placements = {}, customBlocks = [] }: { id: string; meta: MetaEnumsResponse | null; base: AssetDetail | null; samples: boolean; placements?: DossierPlacements; customBlocks?: CustomBlock[] }): AssetDetail {
   const confidence = (code: string | null): Confidence | null => {
     if (!code) return null;
@@ -197,7 +204,7 @@ export function previewOf(record: AdminAssetRecord, { id, meta, base, samples, p
     ambientSound: base?.ambientSound ? { ...base.ambientSound, caption: pick(record.ambientSound.caption) ?? base.ambientSound.caption } : null,
     visit: { setting: record.visit.setting, durationMin: record.visit.durationMin, entranceFee: record.visit.entranceFee, notes: pick(record.visit.notes) },
     sources: base?.sources ?? [],
-    updatedAt: base?.updatedAt ?? new Date().toISOString(),
+    updatedAt: base?.updatedAt ?? DRAFT_UPDATED_AT,
   };
   return withCustomBlocks(asset, customBlocks);
 }
