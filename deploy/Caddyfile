@@ -21,7 +21,9 @@
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Frame-Options DENY
-		Permissions-Policy "camera=(self), microphone=(), geolocation=(self)"
+		# Microphone for Rehber's spoken questions on the web (POST /api/voice/transcribe); `()` would
+		# block it, and the mic button would fail without ever asking the visitor.
+		Permissions-Policy "camera=(self), microphone=(self), geolocation=(self)"
 		-Server
 	}
 
